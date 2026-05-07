@@ -1,0 +1,24 @@
+<ul class="nav">
+  {% if request.user.is_authenticated %}
+    <li class="nav-item">
+      <a class="nav-link active" aria-current="page" href="{% url 'dashboard' %}">Dashboard</a>
+    </li>
+    <li class="nav-item">
+      <a class="nav-link active" aria-current="page" href="{% url 'profile' %}">Profile</a>
+    </li>
+
+    <li class="nav-item">
+      <a class="nav-link active" aria-current="page" href="{% url 'calorie_consume_list' %}">Consumed calories</a>
+    </li>
+    <li class="nav-item">
+      <a class="nav-link" href="{% url 'logout' %}">Logout</a>
+    </li>
+  {% else %}
+    <li class="nav-item">
+      <a class="nav-link" href="{% url 'login' %}">Login</a>
+    </li>
+    <li class="nav-item">
+      <a class="nav-link" href="{% url 'register' %}">Register</a>
+    </li>
+  {% endif %}
+</ul>

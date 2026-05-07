@@ -1,0 +1,9 @@
+{% extends 'master/base.html' %}
+
+{% block content %}
+  <h1>Welcome{{ request.user.user_info.name }}</h1>
+  <h1>BMR : {{request.user.user_info.bmr}}Kcl </h1>
+  <div class="alert alert-primary" role="alert">
+<a href="{% url 'update_profile' %}" class="btn btn-primary" >Update Profile</a>
+  </div>
+{% endblock %}
